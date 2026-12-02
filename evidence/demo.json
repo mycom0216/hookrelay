@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-02T00:40:04.461Z",
+  "measuredAt": "2026-12-02T00:40:35.416Z",
   "node": "v26.13.0",
   "description": "자체 작성 이벤트 6개, 실제 로컬 HTTP와 가상 예약 시계",
   "summary": {
@@ -17,98 +17,98 @@
     {
       "id": 1,
       "event_key": "ok",
-      "target": "http://127.0.0.1:50064/ok",
+      "target": "http://127.0.0.1:57130/ok",
       "payload": "{\"event\":\"demo.created\",\"id\":\"ok\"}",
       "payload_hash": "8aa7c97041ae7722a580cdb4a167162a3415eba320337779a3a316d1b9203bd1",
       "state": "done",
       "attempt": 1,
       "max_attempts": 3,
       "generation": 0,
-      "due_at": 1796172005401,
+      "due_at": 1796172036357,
       "lease_until": null,
       "owner": null,
-      "created_at": 1796172004401,
-      "updated_at": 1796172004401
+      "created_at": 1796172035357,
+      "updated_at": 1796172035357
     },
     {
       "id": 2,
       "event_key": "flaky",
-      "target": "http://127.0.0.1:50064/flaky",
+      "target": "http://127.0.0.1:57130/flaky",
       "payload": "{\"event\":\"demo.created\",\"id\":\"flaky\"}",
       "payload_hash": "b164b8987da6da3637a98ae754cbe5513ee0480349097c00d09bc35af7542961",
       "state": "done",
       "attempt": 3,
       "max_attempts": 3,
       "generation": 0,
-      "due_at": 1796172011401,
+      "due_at": 1796172042357,
       "lease_until": null,
       "owner": null,
-      "created_at": 1796172004401,
-      "updated_at": 1796172007401
+      "created_at": 1796172035357,
+      "updated_at": 1796172038357
     },
     {
       "id": 3,
       "event_key": "dead",
-      "target": "http://127.0.0.1:50064/always-fail",
+      "target": "http://127.0.0.1:57130/always-fail",
       "payload": "{\"event\":\"demo.created\",\"id\":\"dead\"}",
       "payload_hash": "183e3c76a84a385f40064adcb7f999d86624a582aadf1303f0deadc97432a5ae",
       "state": "dead",
       "attempt": 3,
       "max_attempts": 3,
       "generation": 0,
-      "due_at": 1796172011401,
+      "due_at": 1796172042357,
       "lease_until": null,
       "owner": null,
-      "created_at": 1796172004401,
-      "updated_at": 1796172007401
+      "created_at": 1796172035357,
+      "updated_at": 1796172038357
     },
     {
       "id": 4,
       "event_key": "reject",
-      "target": "http://127.0.0.1:50064/reject",
+      "target": "http://127.0.0.1:57130/reject",
       "payload": "{\"event\":\"demo.created\",\"id\":\"reject\"}",
       "payload_hash": "5342a60e369d086945e25eeeead8a88749f82163d68304c1c2d7de0b09fd9096",
       "state": "dead",
       "attempt": 1,
       "max_attempts": 3,
       "generation": 0,
-      "due_at": 1796172005401,
+      "due_at": 1796172036357,
       "lease_until": null,
       "owner": null,
-      "created_at": 1796172004401,
-      "updated_at": 1796172004401
+      "created_at": 1796172035357,
+      "updated_at": 1796172035357
     },
     {
       "id": 5,
       "event_key": "rate",
-      "target": "http://127.0.0.1:50064/rate-limit",
+      "target": "http://127.0.0.1:57130/rate-limit",
       "payload": "{\"event\":\"demo.created\",\"id\":\"rate\"}",
       "payload_hash": "77303943ee84e8255f574a3a34cec80af17ab43fbd4944fa0da7b350ac90b484",
       "state": "done",
       "attempt": 2,
       "max_attempts": 3,
       "generation": 0,
-      "due_at": 1796172010401,
+      "due_at": 1796172041357,
       "lease_until": null,
       "owner": null,
-      "created_at": 1796172004401,
-      "updated_at": 1796172008401
+      "created_at": 1796172035357,
+      "updated_at": 1796172039357
     },
     {
       "id": 6,
       "event_key": "redirect",
-      "target": "http://127.0.0.1:50064/redirect",
+      "target": "http://127.0.0.1:57130/redirect",
       "payload": "{\"event\":\"demo.created\",\"id\":\"redirect\"}",
       "payload_hash": "ac8561e42ae2ae1f1c1e64157c7b033819412a888e1b20edf50bcb861cdce621",
       "state": "dead",
       "attempt": 1,
       "max_attempts": 3,
       "generation": 0,
-      "due_at": 1796172005401,
+      "due_at": 1796172036357,
       "lease_until": null,
       "owner": null,
-      "created_at": 1796172004401,
-      "updated_at": 1796172004401
+      "created_at": 1796172035357,
+      "updated_at": 1796172035357
     }
   ],
   "attempts": [
@@ -119,7 +119,7 @@
       "number": 1,
       "status": 200,
       "outcome": "accepted",
-      "created_at": 1796172004401
+      "created_at": 1796172035357
     },
     {
       "id": 2,
@@ -128,7 +128,7 @@
       "number": 1,
       "status": 503,
       "outcome": "http-error",
-      "created_at": 1796172004401
+      "created_at": 1796172035357
     },
     {
       "id": 7,
@@ -137,7 +137,7 @@
       "number": 2,
       "status": 503,
       "outcome": "http-error",
-      "created_at": 1796172005401
+      "created_at": 1796172036357
     },
     {
       "id": 9,
@@ -146,7 +146,7 @@
       "number": 3,
       "status": 200,
       "outcome": "accepted",
-      "created_at": 1796172007401
+      "created_at": 1796172038357
     },
     {
       "id": 3,
@@ -155,7 +155,7 @@
       "number": 1,
       "status": 503,
       "outcome": "http-error",
-      "created_at": 1796172004401
+      "created_at": 1796172035357
     },
     {
       "id": 8,
@@ -164,7 +164,7 @@
       "number": 2,
       "status": 503,
       "outcome": "http-error",
-      "created_at": 1796172005401
+      "created_at": 1796172036357
     },
     {
       "id": 10,
@@ -173,7 +173,7 @@
       "number": 3,
       "status": 503,
       "outcome": "http-error",
-      "created_at": 1796172007401
+      "created_at": 1796172038357
     },
     {
       "id": 4,
@@ -182,7 +182,7 @@
       "number": 1,
       "status": 422,
       "outcome": "http-error",
-      "created_at": 1796172004401
+      "created_at": 1796172035357
     },
     {
       "id": 5,
@@ -191,7 +191,7 @@
       "number": 1,
       "status": 429,
       "outcome": "http-error",
-      "created_at": 1796172004401
+      "created_at": 1796172035357
     },
     {
       "id": 11,
@@ -200,7 +200,7 @@
       "number": 2,
       "status": 200,
       "outcome": "accepted",
-      "created_at": 1796172008401
+      "created_at": 1796172039357
     },
     {
       "id": 6,
@@ -209,7 +209,7 @@
       "number": 1,
       "status": 302,
       "outcome": "redirect-rejected",
-      "created_at": 1796172004401
+      "created_at": 1796172035357
     }
   ],
   "receipts": [
@@ -217,19 +217,19 @@
       "event_key": "flaky",
       "payload_hash": "b164b8987da6da3637a98ae754cbe5513ee0480349097c00d09bc35af7542961",
       "payload": "{\"event\":\"demo.created\",\"id\":\"flaky\"}",
-      "created_at": 1796172007401
+      "created_at": 1796172038357
     },
     {
       "event_key": "ok",
       "payload_hash": "8aa7c97041ae7722a580cdb4a167162a3415eba320337779a3a316d1b9203bd1",
       "payload": "{\"event\":\"demo.created\",\"id\":\"ok\"}",
-      "created_at": 1796172004401
+      "created_at": 1796172035357
     },
     {
       "event_key": "rate",
       "payload_hash": "77303943ee84e8255f574a3a34cec80af17ab43fbd4944fa0da7b350ac90b484",
       "payload": "{\"event\":\"demo.created\",\"id\":\"rate\"}",
-      "created_at": 1796172008401
+      "created_at": 1796172039357
     }
   ],
   "advice": {

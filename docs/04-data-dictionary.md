@@ -31,7 +31,7 @@ job.attempt는 현재 generation의 claim 횟수, generation은 수동 redrive �
 
 ### attempts
 
-| 列 | 型 | NOT NULL | KEY・参照 |
+| 열 | 타입 | NOT NULL | 키·참조 |
 | --- | --- | --- | --- |
 | id | INTEGER | N | PK 없음 |
 | job_id | INTEGER | Y | jobs.id |
@@ -43,7 +43,7 @@ job.attempt는 현재 generation의 claim 횟수, generation은 수동 redrive �
 
 ### jobs
 
-| 列 | 型 | NOT NULL | KEY・参照 |
+| 열 | 타입 | NOT NULL | 키·참조 |
 | --- | --- | --- | --- |
 | id | INTEGER | N | PK 없음 |
 | event_key | TEXT | Y | 없음 |
@@ -62,7 +62,7 @@ job.attempt는 현재 generation의 claim 횟수, generation은 수동 redrive �
 
 ### receipts
 
-| 列 | 型 | NOT NULL | KEY・参照 |
+| 열 | 타입 | NOT NULL | 키·참조 |
 | --- | --- | --- | --- |
 | event_key | TEXT | N | PK 없음 |
 | payload_hash | TEXT | Y | 없음 |
