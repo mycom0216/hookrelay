@@ -1,0 +1,16 @@
+flowchart TD
+ N0["이벤트 key·payload·로컬 URL 입력"]
+ N1["동일 key 검사 → 같으면 기존 반환 / 다르면 거절"]
+ N0 --> N1
+ N2["due_at 충족 작업 claim 및 60초 lease"]
+ N1 --> N2
+ N3["HMAC 서명 → 실제 로컬 HTTP POST"]
+ N2 --> N3
+ N4["2xx → done / 일시 오류 → retry / 영구·한도 → dead"]
+ N3 --> N4
+ N5["lease 만료는 다음 claim에서 회수"]
+ N4 --> N5
+ N6["dead 수동 redrive → 세대 증가, ready"]
+ N5 --> N6
+ N7["상태별 RAG 검색 → 원문·생성·기권, 이력 저장"]
+ N6 --> N7

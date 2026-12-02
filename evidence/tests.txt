@@ -1,0 +1,40 @@
+✔ 重複登録と異なるpayloadの衝突 (3.3156ms)
+✔ 外部URLとredirect先を許可しない (0.1613ms)
+✔ payloadと試行回数の入力検査 (1.8088ms)
+✔ due_at以前にclaimしない (3.3892ms)
+✔ 2xxはdoneで履歴を保存 (1.5263ms)
+✔ 503は指数バックオフでretry (1.3655ms)
+✔ 400と302はdead (4.1178ms)
+✔ 最大3回でdead (1.5495ms)
+✔ Retry-Afterは秒数のみ、上限1時間 (0.1698ms)
+✔ lease回収と古いworkerの完了拒否 (1.6541ms)
+✔ 最後の試行でlease期限切れはdead (1.1726ms)
+✔ redriveで世代を進め履歴を保持 (1.4758ms)
+✔ 署名は本文・key・時刻の改ざんを拒否 (0.4581ms)
+✔ 同じDBの二つの接続で二重claimしない (25.241ms)
+✔ 再起動後の永続性 (24.4013ms)
+✔ 送信例外はretry (2.2799ms)
+✔ secret不足ではclaimしない (1.1278ms)
+✔ RAG原文と範囲外質問 (1.0182ms)
+✔ RAGモック生成の引用検査 (1.142ms)
+{
+  "jobs": 6,
+  "done": 3,
+  "dead": 3,
+  "attempts": 11,
+  "receipts": 3,
+  "duplicateEnqueue": true,
+  "invalidSignatureStatus": 401,
+  "replayStatus": 200,
+  "ragMode": "source-only"
+}
+✔ 실제 로컬 HTTP 시나리오 6개와 재전송 중복 방지 (63.7661ms)
+✔ 수신기의 같은 key 다른 본문 충돌 (9.1724ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 251.9538

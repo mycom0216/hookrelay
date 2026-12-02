@@ -1,0 +1,8 @@
+[
+ {"id":"G01","rules":["retry"],"title":"재시도와 지연 확인","text":"일시 오류와 네트워크 오류는 예약된 due_at 이후 재시도합니다. HTTP 429의 Retry-After 초 값을 확인합니다. 재시도는 중복 전송을 만들 수 있으므로 수신기의 event key 중복 처리가 필요합니다.","source":"https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks"},
+ {"id":"G02","rules":["dead"],"title":"실패 보관과 수동 재전송","text":"dead 상태는 영구 오류 또는 최대 시도 횟수 도달을 의미합니다. 마지막 응답 코드와 수신기 로그를 확인하고 원인을 고친 뒤 redrive로 재전송합니다. 재전송은 같은 event key를 사용하며 수신기의 중복 처리 확인이 필요합니다.","source":"https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks"},
+ {"id":"G03","rules":["done"],"title":"수신 확인과 중복 처리","text":"done은 수신기가 2xx를 반환했다는 의미입니다. 외부 업무 전체가 성공했다는 의미는 아닙니다. 이 데모의 업무 효과는 receipts 테이블의 고유 event key 저장이며 중복 요청에는 같은 처리 결과를 재사용합니다.","source":"https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks"},
+ {"id":"G04","rules":["inflight"],"title":"작업 lease와 회수","text":"inflight 작업은 worker가 60초 lease로 소유합니다. lease가 만료되면 다음 claim에서 회수하고 최대 시도 횟수를 확인합니다. 전송 후 완료 저장 전 중단되면 재전송될 수 있으므로 정확히 한 번 전송을 보장하지 않습니다.","source":"https://nodejs.org/api/sqlite.html"},
+ {"id":"G05","rules":["ready"],"title":"대기 작업 실행","text":"ready 작업은 due_at이 현재 시간 이하이면 worker가 claim할 수 있습니다. work 명령은 한 건만 처리하므로 연속 실행이 필요합니다. secret은 환경변수에 설정하며 16자 이상을 사용합니다.","source":"https://nodejs.org/api/crypto.html"},
+ {"id":"G06","rules":["security"],"title":"서명과 재전송 방어","text":"HMAC 서명은 timestamp와 event key와 원문 본문을 함께 검증합니다. 5분을 벗어난 timestamp나 틀린 서명은 거절합니다. 유효 시간 안의 같은 서명 재전송은 receipts의 고유 event key로 중복 업무 효과를 막습니다. 로컬 HTTP 시연이며 외부 운영에서는 HTTPS와 키 관리가 추가로 필요합니다.","source":"https://nodejs.org/api/crypto.html#cryptotimingsafeequala-b"}
+]

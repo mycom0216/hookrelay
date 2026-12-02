@@ -1,0 +1,254 @@
+{
+  "measuredAt": "2026-12-02T00:40:04.461Z",
+  "node": "v26.13.0",
+  "description": "자체 작성 이벤트 6개, 실제 로컬 HTTP와 가상 예약 시계",
+  "summary": {
+    "jobs": 6,
+    "done": 3,
+    "dead": 3,
+    "attempts": 11,
+    "receipts": 3,
+    "duplicateEnqueue": true,
+    "invalidSignatureStatus": 401,
+    "replayStatus": 200,
+    "ragMode": "source-only"
+  },
+  "jobs": [
+    {
+      "id": 1,
+      "event_key": "ok",
+      "target": "http://127.0.0.1:50064/ok",
+      "payload": "{\"event\":\"demo.created\",\"id\":\"ok\"}",
+      "payload_hash": "8aa7c97041ae7722a580cdb4a167162a3415eba320337779a3a316d1b9203bd1",
+      "state": "done",
+      "attempt": 1,
+      "max_attempts": 3,
+      "generation": 0,
+      "due_at": 1796172005401,
+      "lease_until": null,
+      "owner": null,
+      "created_at": 1796172004401,
+      "updated_at": 1796172004401
+    },
+    {
+      "id": 2,
+      "event_key": "flaky",
+      "target": "http://127.0.0.1:50064/flaky",
+      "payload": "{\"event\":\"demo.created\",\"id\":\"flaky\"}",
+      "payload_hash": "b164b8987da6da3637a98ae754cbe5513ee0480349097c00d09bc35af7542961",
+      "state": "done",
+      "attempt": 3,
+      "max_attempts": 3,
+      "generation": 0,
+      "due_at": 1796172011401,
+      "lease_until": null,
+      "owner": null,
+      "created_at": 1796172004401,
+      "updated_at": 1796172007401
+    },
+    {
+      "id": 3,
+      "event_key": "dead",
+      "target": "http://127.0.0.1:50064/always-fail",
+      "payload": "{\"event\":\"demo.created\",\"id\":\"dead\"}",
+      "payload_hash": "183e3c76a84a385f40064adcb7f999d86624a582aadf1303f0deadc97432a5ae",
+      "state": "dead",
+      "attempt": 3,
+      "max_attempts": 3,
+      "generation": 0,
+      "due_at": 1796172011401,
+      "lease_until": null,
+      "owner": null,
+      "created_at": 1796172004401,
+      "updated_at": 1796172007401
+    },
+    {
+      "id": 4,
+      "event_key": "reject",
+      "target": "http://127.0.0.1:50064/reject",
+      "payload": "{\"event\":\"demo.created\",\"id\":\"reject\"}",
+      "payload_hash": "5342a60e369d086945e25eeeead8a88749f82163d68304c1c2d7de0b09fd9096",
+      "state": "dead",
+      "attempt": 1,
+      "max_attempts": 3,
+      "generation": 0,
+      "due_at": 1796172005401,
+      "lease_until": null,
+      "owner": null,
+      "created_at": 1796172004401,
+      "updated_at": 1796172004401
+    },
+    {
+      "id": 5,
+      "event_key": "rate",
+      "target": "http://127.0.0.1:50064/rate-limit",
+      "payload": "{\"event\":\"demo.created\",\"id\":\"rate\"}",
+      "payload_hash": "77303943ee84e8255f574a3a34cec80af17ab43fbd4944fa0da7b350ac90b484",
+      "state": "done",
+      "attempt": 2,
+      "max_attempts": 3,
+      "generation": 0,
+      "due_at": 1796172010401,
+      "lease_until": null,
+      "owner": null,
+      "created_at": 1796172004401,
+      "updated_at": 1796172008401
+    },
+    {
+      "id": 6,
+      "event_key": "redirect",
+      "target": "http://127.0.0.1:50064/redirect",
+      "payload": "{\"event\":\"demo.created\",\"id\":\"redirect\"}",
+      "payload_hash": "ac8561e42ae2ae1f1c1e64157c7b033819412a888e1b20edf50bcb861cdce621",
+      "state": "dead",
+      "attempt": 1,
+      "max_attempts": 3,
+      "generation": 0,
+      "due_at": 1796172005401,
+      "lease_until": null,
+      "owner": null,
+      "created_at": 1796172004401,
+      "updated_at": 1796172004401
+    }
+  ],
+  "attempts": [
+    {
+      "id": 1,
+      "job_id": 1,
+      "generation": 0,
+      "number": 1,
+      "status": 200,
+      "outcome": "accepted",
+      "created_at": 1796172004401
+    },
+    {
+      "id": 2,
+      "job_id": 2,
+      "generation": 0,
+      "number": 1,
+      "status": 503,
+      "outcome": "http-error",
+      "created_at": 1796172004401
+    },
+    {
+      "id": 7,
+      "job_id": 2,
+      "generation": 0,
+      "number": 2,
+      "status": 503,
+      "outcome": "http-error",
+      "created_at": 1796172005401
+    },
+    {
+      "id": 9,
+      "job_id": 2,
+      "generation": 0,
+      "number": 3,
+      "status": 200,
+      "outcome": "accepted",
+      "created_at": 1796172007401
+    },
+    {
+      "id": 3,
+      "job_id": 3,
+      "generation": 0,
+      "number": 1,
+      "status": 503,
+      "outcome": "http-error",
+      "created_at": 1796172004401
+    },
+    {
+      "id": 8,
+      "job_id": 3,
+      "generation": 0,
+      "number": 2,
+      "status": 503,
+      "outcome": "http-error",
+      "created_at": 1796172005401
+    },
+    {
+      "id": 10,
+      "job_id": 3,
+      "generation": 0,
+      "number": 3,
+      "status": 503,
+      "outcome": "http-error",
+      "created_at": 1796172007401
+    },
+    {
+      "id": 4,
+      "job_id": 4,
+      "generation": 0,
+      "number": 1,
+      "status": 422,
+      "outcome": "http-error",
+      "created_at": 1796172004401
+    },
+    {
+      "id": 5,
+      "job_id": 5,
+      "generation": 0,
+      "number": 1,
+      "status": 429,
+      "outcome": "http-error",
+      "created_at": 1796172004401
+    },
+    {
+      "id": 11,
+      "job_id": 5,
+      "generation": 0,
+      "number": 2,
+      "status": 200,
+      "outcome": "accepted",
+      "created_at": 1796172008401
+    },
+    {
+      "id": 6,
+      "job_id": 6,
+      "generation": 0,
+      "number": 1,
+      "status": 302,
+      "outcome": "redirect-rejected",
+      "created_at": 1796172004401
+    }
+  ],
+  "receipts": [
+    {
+      "event_key": "flaky",
+      "payload_hash": "b164b8987da6da3637a98ae754cbe5513ee0480349097c00d09bc35af7542961",
+      "payload": "{\"event\":\"demo.created\",\"id\":\"flaky\"}",
+      "created_at": 1796172007401
+    },
+    {
+      "event_key": "ok",
+      "payload_hash": "8aa7c97041ae7722a580cdb4a167162a3415eba320337779a3a316d1b9203bd1",
+      "payload": "{\"event\":\"demo.created\",\"id\":\"ok\"}",
+      "created_at": 1796172004401
+    },
+    {
+      "event_key": "rate",
+      "payload_hash": "77303943ee84e8255f574a3a34cec80af17ab43fbd4944fa0da7b350ac90b484",
+      "payload": "{\"event\":\"demo.created\",\"id\":\"rate\"}",
+      "created_at": 1796172008401
+    }
+  ],
+  "advice": {
+    "mode": "source-only",
+    "answer": "[G02] dead 상태는 영구 오류 또는 최대 시도 횟수 도달을 의미합니다. 마지막 응답 코드와 수신기 로그를 확인하고 원인을 고친 뒤 redrive로 재전송합니다. 재전송은 같은 event key를 사용하며 수신기의 중복 처리 확인이 필요합니다.",
+    "sources": [
+      {
+        "id": "G02",
+        "rules": [
+          "dead"
+        ],
+        "title": "실패 보관과 수동 재전송",
+        "text": "dead 상태는 영구 오류 또는 최대 시도 횟수 도달을 의미합니다. 마지막 응답 코드와 수신기 로그를 확인하고 원인을 고친 뒤 redrive로 재전송합니다. 재전송은 같은 event key를 사용하며 수신기의 중복 처리 확인이 필요합니다.",
+        "source": "https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks",
+        "score": 11.1511,
+        "coverage": 1
+      }
+    ],
+    "model": null,
+    "reason": "모델 미설정. 검색 원문이며 LLM 생성 답변이 아닙니다."
+  }
+}

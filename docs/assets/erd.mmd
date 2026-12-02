@@ -1,0 +1,42 @@
+erDiagram
+ jobs ||--o{ advice : job_id
+ advice {
+  INTEGER id PK
+  INTEGER job_id
+  TEXT question
+  TEXT mode
+  TEXT result_json
+  INTEGER created_at
+ }
+ jobs ||--o{ attempts : job_id
+ attempts {
+  INTEGER id PK
+  INTEGER job_id
+  INTEGER generation
+  INTEGER number
+  INTEGER status
+  TEXT outcome
+  INTEGER created_at
+ }
+ jobs {
+  INTEGER id PK
+  TEXT event_key
+  TEXT target
+  TEXT payload
+  TEXT payload_hash
+  TEXT state
+  INTEGER attempt
+  INTEGER max_attempts
+  INTEGER generation
+  INTEGER due_at
+  INTEGER lease_until
+  TEXT owner
+  INTEGER created_at
+  INTEGER updated_at
+ }
+ receipts {
+  TEXT event_key PK
+  TEXT payload_hash
+  TEXT payload
+  INTEGER created_at
+ }
