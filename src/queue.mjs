@@ -67,7 +67,7 @@ export class Queue{
 }
 export async function deliver(queue,{secret,now=Date.now(),timeout=2000,fetchImpl=fetch}={}){
  secretCheck(secret);if(!Number.isInteger(timeout)||timeout<1||timeout>30000)throw new RelayError('timeout은 1~30000ms입니다.');
- const job=queue.claim(now);if(!job)return null;
+ const job=queue.claim(now);if(!job)return null;const started=performance.now();
  const headers={'Content-Type':'application/json','X-Event-Key':job.event_key,'X-Relay-Timestamp':String(now),'X-Relay-Signature':sign(secret,job.event_key,now,job.payload)};
  let result;
  try{
@@ -75,5 +75,5 @@ export async function deliver(queue,{secret,now=Date.now(),timeout=2000,fetchImp
   result={status:r.status,outcome:r.status>=200&&r.status<300?'accepted':r.status>=300&&r.status<400?'redirect-rejected':'http-error',retryAfter:r.headers.get('retry-after')};
   await r.body?.cancel();
  }catch(e){result={status:null,outcome:e.name==='TimeoutError'?'timeout':'network-error'};}
- return queue.finish(job,result,now);
+ return queue.finish(job,result,now+Math.max(0,Math.floor(performance.now()-started)));
 }
