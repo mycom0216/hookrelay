@@ -9,11 +9,13 @@ CREATE TABLE IF NOT EXISTS jobs(
  generation INTEGER NOT NULL DEFAULT 0, due_at INTEGER NOT NULL, lease_until INTEGER, owner TEXT,
  created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL
 );
+-- 재전송으로 시도 번호가 리셋되어도 세대 값으로 과거 시도와 나뉜다. 작업의 현재 상태와 시도 이력은 별개다.
 CREATE TABLE IF NOT EXISTS attempts(
  id INTEGER PRIMARY KEY, job_id INTEGER NOT NULL REFERENCES jobs(id), generation INTEGER NOT NULL,
  number INTEGER NOT NULL, status INTEGER, outcome TEXT NOT NULL, created_at INTEGER NOT NULL,
  UNIQUE(job_id,generation,number)
 );
+-- 운영 지원 답변은 작업과 연결해 저장하지만 큐 상태를 바꾸는 입력으로 사용하지 않는다.
 CREATE TABLE IF NOT EXISTS advice(
  id INTEGER PRIMARY KEY, job_id INTEGER NOT NULL REFERENCES jobs(id), question TEXT NOT NULL,
  mode TEXT NOT NULL CHECK(mode IN ('generated','source-only','abstained')), result_json TEXT NOT NULL CHECK(json_valid(result_json)), created_at INTEGER NOT NULL
