@@ -16,6 +16,8 @@ export function verify(secret,id,timestamp,body,signature,now=Date.now()){
  if(typeof id!=='string'||!id||!/^\d+$/.test(String(timestamp))||Math.abs(now-Number(timestamp))>300000||typeof signature!=='string'||!/^[a-f0-9]{64}$/.test(signature))return false;
  return timingSafeEqual(Buffer.from(sign(secret,id,timestamp,body),'hex'),Buffer.from(signature,'hex'));
 }
+// 전송 성공 여부와 다음 전송 시각의 계산을 분리하면 시간 흐름을 통제한 테스트를 만들 수 있습니다.
+// 재시도 테스트에서는 첫 실패와 마지막 시도뿐 아니라 Retry-After가 있을 때의 결과도 비교하세요.
 export function retryDelay(attempt,retryAfter){
  // 실패 횟수에 따라 기본 대기 시간을 늘리되 상한을 둔다. 서버가 더 긴 대기를 요청하면 둘 중 더 긴 값이 다음 시도 시점을 정한다.
  const exponential=Math.min(60000,1000*2**(attempt-1));
